@@ -1,25 +1,26 @@
 import { useEffect } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 
 export default function Layout({children=[]}) {
     const { count } = useCart();
-
+    const { pathname } = useLocation();
 
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
+    }, [pathname]);
 
     return (
         <>
             <header className="navbar">
-                <a href="/" className="brand">🍕 Freddy's Pizza</a>
+                <Link to="/" className="brand">🍕 Freddy's Pizza</Link>
                 <nav>
-                    <a href="/" end>Home</a>
-                    <a href="/pizzas">Pizzas</a>
-                    <a href="/about">About</a>
-                    <a href="/cart" className="cart-link">
+                    <NavLink to="/" end>Home</NavLink>
+                    <NavLink to="/pizzas">Pizzas</NavLink>
+                    <NavLink to="/about">About</NavLink>
+                    <NavLink to="/cart" className={({ isActive }) => `cart-link ${isActive ? "active" : ""}`}>
                         Basket {count > 0 && <span className="badge">{count}</span>}
-                    </a>
+                    </NavLink>
                 </nav>
             </header>
             <main className="container">

@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { Link } from "react-router-dom";
 
 import { pizzas } from "../data/pizzas.js";
 import PizzaCard from "../components/PizzaCard.jsx";
@@ -12,7 +13,7 @@ export default class Home extends Component {
                 <section className="hero">
                     <h1>Hand-stretched pizza, baked in 90 seconds.</h1>
                     <p>Wood-fired, family-run, and delivered hot since 2009.</p>
-                    <a href="/pizzas" className="btn btn-large">Order now</a>
+                    <Link to="/pizzas" className="btn btn-large">Order now</Link>
                 </section>
                 <h2>Customer favorites</h2>
                 <div className="grid">

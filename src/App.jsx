@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { Route, Routes } from "react-router-dom";
 
 import Layout from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
@@ -13,7 +14,15 @@ export default class App extends Component {
     render() {
         return (
             <Layout>
-                <Home />
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/pizzas" element={<Pizzas />} />
+                    <Route path="/pizzas/:id" element={<PizzaDetail />} />
+                    <Route path="/cart" element={<Cart />} />
+                    <Route path="/checkout" element={<Checkout />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
             </Layout>
         );
     }
